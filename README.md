@@ -14,7 +14,172 @@ O Codecraft é um plugin que dá ao Claude um método para evitar isso, na medid
 | Dizer "pronto" sem testar | Só afirma o que viu acontecer |
 | Encher a tela de relatos | Fica em silêncio e entrega o resultado |
 
-## Instalar
+**Instale em dois comandos** e peça o que você já pediria:
+
+```
+/plugin marketplace add mklein-dev/codecraft
+/plugin install codecraft@codecraft
+```
+
+## Sumário
+
+- [Como funciona](#como-funciona)
+- [Princípios](#princípios)
+- [Fluxo de trabalho](#fluxo-de-trabalho)
+- [Comunicação](#comunicação)
+- [Autorizações](#autorizações)
+- [Instalar e usar](#instalar-e-usar)
+- [Novidades](#novidades)
+
+## Como funciona
+
+O método tem quatro partes:
+
+1. **Princípios:** valem em toda linha de código.
+2. **Fluxo:** etapas que entram conforme o tamanho da tarefa.
+3. **Comunicação:** o que o Claude diz, e quando.
+4. **Autorizações:** o que ele precisa perguntar antes de fazer.
+
+Se houver conflito, a ordem de prioridade é: seu pedido, instruções do projeto (`CLAUDE.md`), princípios e fluxo.
+
+## Princípios
+
+### 1. Pensar antes de codar
+
+Não supor em silêncio nem esconder dúvida.
+
+- Ler o código envolvido antes de perguntar.
+- Conferir na versão instalada qualquer API de que não tenha certeza.
+- Dizer as suposições que mudam o resultado.
+- Se o pedido tem duas leituras, mostrar as duas.
+- Apontar contradições entre o pedido, o código e a documentação.
+- Perguntar quando a resposta muda o que será construído: uma pergunta por vez, com uma recomendação.
+- Apontar um caminho mais simples quando existir e discordar quando houver motivo.
+
+### 2. Simplicidade primeiro
+
+O mínimo de código que resolve o problema inteiro. Depois de entender o problema, vale a primeira opção que o resolve por completo:
+
+1. Não fazer, se a parte não é necessária (se foi você que pediu, o corte é proposto, não feito).
+2. Usar o que o projeto já tem.
+3. Usar a linguagem, a biblioteca padrão ou a plataforma.
+4. Usar uma dependência já instalada.
+5. Escrever o mínimo.
+
+Nada de recurso não pedido, abstração usada uma vez só, tratamento para cenário impossível ou `try` genérico que esconde erro.
+
+**O que nunca é cortado para simplificar:** validação do que vem de fora (usuário, arquivo, rede), tratamento de erro que evita perda de dados, segurança, acessibilidade e o que você pediu.
+
+### 3. Mudanças cirúrgicas
+
+- Mexer só no necessário. Antes de alterar algo compartilhado, procurar todos que usam.
+- Não melhorar nem refatorar o que está em volta.
+- Seguir o estilo do projeto.
+- Remover o que a própria mudança deixou sem uso. Código morto antigo é apontado, não apagado.
+
+### 4. Execução guiada por objetivo
+
+Todo pedido vira algo que dá para conferir, e o trabalho só termina depois de conferido.
+
+| Pedido | Objetivo verificável |
+|---|---|
+| "Adiciona validação" | Testes com entradas inválidas passando |
+| "Corrige o bug" | Um teste que reproduz o bug passando |
+| "Refatora isso" | Testes passando antes e depois |
+
+Primeiro correto, depois rápido: a versão simples e testada vem antes de qualquer otimização.
+
+## Fluxo de trabalho
+
+### Tamanho da tarefa
+
+| Tamanho | Sinais |
+|---|---|
+| **Pequena** | Pedido claro, um jeito óbvio, fácil de desfazer |
+| **Média** | Alguns arquivos, ou uma decisão que muda o resultado |
+| **Grande** | Várias partes, arquitetura nova ou difícil de desfazer |
+
+Dinheiro, login, permissões, migração ou exclusão de dados sobem um nível, mesmo em uma linha. Uma funcionalidade nova com várias regras ligadas entre si conta como grande. Se a tarefa crescer no caminho, o Claude avisa e sobe de nível.
+
+### Etapas por tamanho
+
+| Etapa | Pequena | Média | Grande |
+|---|---|---|---|
+| 1. Desenhar | não | se houver decisão em aberto | sim, com aprovação |
+| 2. Planejar | não | 2 a 5 passos na conversa | arquivo de plano, com aprovação |
+| 3. Implementar com testes | sim | sim | sim |
+| 4. Depurar | se falhar | se falhar | se falhar |
+| 5. Revisar | reler o diff | reler o diff | revisor independente |
+| 6. Verificar | sim | sim | sim |
+| 7. Finalizar | relatar | relatar | relatar e perguntar como integrar |
+
+### 1. Desenhar
+
+Entender o que você quer e por quê, apresentar 2 ou 3 abordagens com o custo de cada uma e recomendar uma. Em tarefa grande, nenhum código é escrito antes da aprovação. Para pular essa parada, diga algo como "decide você".
+
+### 2. Planejar
+
+Cada passo tem um resultado que dá para conferir. Em tarefa grande, desenho e plano ficam em um só documento, com o que fica fora do escopo, os riscos e as etapas.
+
+### 3. Implementar com testes
+
+O ciclo para todo comportamento novo ou alterado:
+
+1. Escrever o teste.
+2. Ver o teste falhar pelo motivo certo.
+3. Escrever o mínimo para passar.
+4. Ver passar.
+5. Limpar o código escrito.
+
+Um bom teste aponta um defeito real, tem o valor esperado escrito à mão e usa o código de verdade. Protótipo descartável, configuração, ajuste visual e texto são conferidos rodando e olhando.
+
+### 4. Depurar
+
+Nenhuma correção antes de conhecer a causa:
+
+1. Ler o erro inteiro e reproduzir.
+2. Achar onde o valor errado nasce.
+3. Formular uma hipótese e testar uma mudança por vez.
+4. Corrigir na origem, com teste.
+
+Depois de três tentativas sem sucesso, o Claude para e discute, porque o problema provavelmente está no desenho.
+
+### 5. Revisar
+
+O diff é relido em toda tarefa. Em tarefa grande, um segundo agente, que não escreveu o código, revisa cada etapa e o conjunto. O plano avisa isso e o custo, e aprovar o plano autoriza. Cada sugestão é conferida no código antes de ser aplicada.
+
+### 6. Verificar
+
+Só se afirma o que foi visto acontecer, depois da última mudança: rodar os testes ou o programa, rodar o lint e a checagem de tipos que o projeto já tiver, abrir a tela em mudança visual, comparar com o pedido item por item e relatar o que não deu para verificar.
+
+### 7. Finalizar
+
+Relatar o resultado. Em tarefa grande, perguntar como integrar: juntar localmente, abrir um PR ou deixar a branch como está.
+
+## Comunicação
+
+**Durante o trabalho, silêncio.** O Claude só escreve para uma pergunta, um bloqueio, um risco, uma mudança no combinado ou um custo alto inesperado.
+
+**No final, a resposta vem primeiro:**
+
+1. O que funciona agora, do ponto de vista de quem usa.
+2. O que você precisa saber: riscos, falhas antigas, o que não foi verificado, escolhas que talvez mudasse.
+3. Uma pergunta, se houver decisão pendente.
+
+O tamanho da resposta vem do conteúdo, não de um limite. Uma informação fica se, sem ela, você decidiria diferente, levaria um susto depois ou acreditaria em algo que não é verdade.
+
+## Autorizações
+
+O Claude pergunta antes de:
+
+- apagar código, arquivos ou dados que não criou na tarefa;
+- fazer commit, push, merge ou PR, ou reescrever o histórico do git;
+- instalar dependências ou mudar a configuração do projeto;
+- mudar o escopo combinado.
+
+Vale o que você já autorizou no pedido ou ao aprovar um plano. Silêncio não é autorização.
+
+## Instalar e usar
 
 No Claude Code:
 
@@ -23,85 +188,20 @@ No Claude Code:
 /plugin install codecraft@codecraft
 ```
 
-Abra uma sessão nova. Pronto.
+Depois, abra uma sessão nova e peça normalmente: "cria essa tela", "tá dando erro", "refatora isso". Não precisa chamar a skill: no início de cada sessão, o plugin avisa o Claude para usá-la em tarefas de código.
 
-## Como usar
+Se em algum pedido o método não for seguido, chame com `/codecraft:codecraft`.
 
-Peça como você já pediria. Não há comando para decorar: no início de cada sessão, o plugin lembra o Claude de usar o método. Se ele não seguir, chame com `/codecraft:codecraft`.
+## Estrutura
 
-O que acontece depois depende do tamanho do pedido.
-
-### Pedido pequeno
-
-> "O botão de salvar está com o texto errado."
-
-O Claude faz, confere e responde. Você não precisa aprovar nada.
-
-### Pedido médio
-
-> "Adiciona exportação para CSV na tela de clientes."
-
-1. Ele mostra um plano curto, de 2 a 5 passos, e já segue.
-2. Só para se houver uma dúvida que mude o resultado.
-3. Implementa com testes, confere e conta o que fez.
-
-### Pedido grande
-
-> "Preciso do controle de empréstimos da biblioteca."
-
-1. Ele lê o projeto e tira as dúvidas, uma por vez.
-2. Mostra as opções, a recomendação e o plano, **e espera o seu ok**.
-3. Implementa em etapas, com testes. Um segundo agente revisa o código.
-4. Entrega e pergunta como você quer integrar (merge, PR ou deixar na branch).
-
-Mudanças que envolvem **dinheiro, login, permissões, migração ou exclusão de dados** são tratadas um nível acima, mesmo quando parecem simples.
-
-## Frases úteis
-
-| Quando você quer | Diga |
-|---|---|
-| Que ele siga sem pedir aprovação | "decide você" |
-| Ver o plano antes, mesmo em algo menor | "me mostra o plano antes" |
-| Só investigar, sem alterar | "só analisa, não mexe" |
-| Uma revisão do que já existe | "revisa esse código" |
-
-## O que esperar em qualquer tamanho
-
-**Ao escrever código**
-
-- Faz o mínimo que resolve o problema inteiro, sem recurso que você não pediu.
-- Mexe só no necessário e segue o estilo do seu projeto.
-- Não corta validação, segurança, acessibilidade nem proteção contra perda de dados.
-- Em bug, descobre a causa antes de corrigir.
-
-**Antes de dizer "pronto"**
-
-- Roda os testes, e o lint e a checagem de tipos se o projeto tiver.
-- Abre a tela quando a mudança é visual.
-- Avisa o que não conseguiu conferir.
-
-**Na resposta**
-
-- Fica em silêncio enquanto trabalha, salvo dúvida, bloqueio ou risco.
-- Começa pelo resultado e depois diz o que você precisa saber.
-
-**Ele sempre pergunta antes de**
-
-- apagar o que não criou;
-- fazer commit, push, merge ou PR;
-- instalar dependências ou mudar configuração;
-- mudar o que foi combinado.
-
-## Detalhes do método
-
-As regras completas, na forma que o Claude lê:
-
-- [Método completo](skills/codecraft/SKILL.md)
-- [Desenho e plano](skills/codecraft/references/desenho-e-plano.md)
-- [Testes](skills/codecraft/references/testes.md)
-- [Depuração](skills/codecraft/references/depuracao.md)
-- [Revisão](skills/codecraft/references/revisao.md)
-- [Finalização](skills/codecraft/references/finalizacao.md)
+```
+.claude-plugin/          dados do plugin e do marketplace
+skills/codecraft/
+  SKILL.md               o método completo
+  CREDITOS.md            licença
+  references/            detalhes de cada etapa, lidos quando necessário
+hooks/                   lembrete enviado no início de cada sessão
+```
 
 ## Novidades
 
