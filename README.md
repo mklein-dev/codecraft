@@ -8,10 +8,10 @@ O Codecraft é um plugin que dá ao Claude um método para evitar isso, na medid
 
 | Sem método, o risco é | Com o Codecraft |
 |---|---|
-| Adivinhar o que você quis dizer | Pergunta quando a resposta muda o que será feito |
+| Adivinhar o que você quis dizer | Combina exemplos concretos antes de codar |
 | Construir além do pedido | Faz o mínimo que resolve o problema inteiro |
 | Alterar o que estava funcionando | Mexe só no necessário e confere quem mais usa |
-| Dizer "pronto" sem testar | Só afirma o que viu acontecer |
+| Dizer "pronto" sem testar | Só afirma o que viu acontecer, e chama um revisor quando o erro custa caro |
 | Encher a tela de relatos | Fica em silêncio e entrega o resultado |
 
 **Instale em dois comandos** e peça o que você já pediria:
@@ -28,6 +28,7 @@ O Codecraft é um plugin que dá ao Claude um método para evitar isso, na medid
 - [Fluxo de trabalho](#fluxo-de-trabalho)
 - [Comunicação](#comunicação)
 - [Autorizações](#autorizações)
+- [Revisor, QA e ficha do projeto](#revisor-qa-e-ficha-do-projeto)
 - [Instalar e usar](#instalar-e-usar)
 - [Novidades](#novidades)
 
@@ -105,21 +106,32 @@ Dinheiro, login, permissões, migração ou exclusão de dados sobem um nível, 
 
 | Etapa | Pequena | Média | Grande |
 |---|---|---|---|
-| 1. Desenhar | não | se houver decisão em aberto | sim, com aprovação |
+| 1. Desenhar | não | uns 3 exemplos na conversa | até 10 exemplos e a abordagem, com aprovação |
 | 2. Planejar | não | 2 a 5 passos na conversa | arquivo de plano, com aprovação |
 | 3. Implementar com testes | sim | sim | sim |
 | 4. Depurar | se falhar | se falhar | se falhar |
-| 5. Revisar | reler o diff | reler o diff | revisor independente |
+| 5. Revisar | reler o diff | reler o diff | reler o diff e `revisor` |
 | 6. Verificar | sim | sim | sim |
 | 7. Finalizar | relatar | relatar | relatar e perguntar como integrar |
 
 ### 1. Desenhar
 
-Entender o que você quer e por quê, apresentar 2 ou 3 abordagens com o custo de cada uma e recomendar uma. Em tarefa grande, nenhum código é escrito antes da aprovação. Para pular essa parada, diga algo como "decide você".
+Entender o que você quer e por quê, e combinar o comportamento por exemplos:
+
+```
+1. Ana reserva a sala Azul das 10h às 11h → aceita
+2. Beto tenta a Azul às 10h30 → recusada
+O pedido não diz, e eu faria assim:
+3. Cancelar uma reserva que já passou → recusada
+```
+
+Você corrige com uma frase, sem ler nada técnico. A mesma lista vira os testes, o que o revisor confere e o relatório final.
+
+Em tarefa grande, vêm junto as abordagens com o custo de cada uma e uma recomendação, e nenhum código é escrito antes da aprovação. Para pular essa parada, diga algo como "decide você".
 
 ### 2. Planejar
 
-Cada passo tem um resultado que dá para conferir. Em tarefa grande, desenho e plano ficam em um só documento, com o que fica fora do escopo, os riscos e as etapas.
+Cada passo tem um resultado que dá para conferir. Em tarefa grande, a parte técnica fica em um documento, com o que fica fora do escopo, os exemplos e as etapas.
 
 ### 3. Implementar com testes
 
@@ -146,11 +158,11 @@ Depois de três tentativas sem sucesso, o Claude para e discute, porque o proble
 
 ### 5. Revisar
 
-O diff é relido em toda tarefa. Em tarefa grande, um segundo agente, que não escreveu o código, revisa cada etapa e o conjunto. O plano avisa isso e o custo, e aprovar o plano autoriza. Cada sugestão é conferida no código antes de ser aplicada.
+O diff é relido em toda tarefa. O `revisor`, um segundo agente que não escreveu o código, entra no final de tarefa grande e, em qualquer tamanho, quando a mudança altera uma regra de login, permissões, dinheiro, migração ou exclusão de dados. O plano avisa isso e o custo, e aprovar o plano autoriza; sem plano, o Claude avisa e segue. Cada sugestão é conferida no código antes de ser aplicada.
 
 ### 6. Verificar
 
-Só se afirma o que foi visto acontecer, depois da última mudança: rodar os testes ou o programa, rodar o lint e a checagem de tipos que o projeto já tiver, abrir a tela em mudança visual, comparar com o pedido item por item e relatar o que não deu para verificar.
+Só se afirma o que foi visto acontecer, depois da última mudança: rodar os testes ou o programa, rodar o lint e a checagem de tipos que o projeto já tiver, abrir a tela em mudança visual, repetir a suíte 5 vezes quando há servidor, rede, pedidos simultâneos ou tempo envolvidos, comparar com os exemplos e o pedido item por item e relatar o que não deu para verificar.
 
 ### 7. Finalizar
 
@@ -162,7 +174,7 @@ Relatar o resultado. Em tarefa grande, perguntar como integrar: juntar localment
 
 **No final, a resposta vem primeiro:**
 
-1. O que funciona agora, do ponto de vista de quem usa.
+1. O que funciona agora, do ponto de vista de quem usa, exemplo por exemplo se eles foram combinados.
 2. O que você precisa saber: riscos, falhas antigas, o que não foi verificado, escolhas que talvez mudasse.
 3. Uma pergunta, se houver decisão pendente.
 
@@ -178,6 +190,19 @@ O Claude pergunta antes de:
 - mudar o escopo combinado.
 
 Vale o que você já autorizou no pedido ou ao aprovar um plano. Silêncio não é autorização.
+
+## Revisor, QA e ficha do projeto
+
+Dois agentes conferem o trabalho sem editar código. O `revisor` é chamado pelo método, como explicado acima. O `qa` só entra quando você pede.
+
+| Comando | Faz |
+|---|---|
+| `/codecraft:revisar` | o `revisor` lê a mudança atual, ou o projeto todo se você pedir: bugs, segurança e excesso |
+| `/codecraft:testar` | o `qa` roda o programa, inclusive a tela, e confere o pedido item por item |
+
+Cada chamada é uma conversa à parte e gasta tokens. O `qa` usa as ferramentas conectadas para abrir o navegador; ele é instruído a não usar as demais, mas não há bloqueio.
+
+**Ficha do projeto:** até 10 linhas no `CLAUDE.md` com como rodar, como testar, o que é sensível e o que já deu errado. Quando descobre algo novo ou um bug escapou dos testes, o Claude propõe a linha, e só grava se você aprovar.
 
 ## Instalar e usar
 
@@ -200,10 +225,21 @@ skills/codecraft/
   SKILL.md               o método completo
   CREDITOS.md            licença
   references/            detalhes de cada etapa, lidos quando necessário
+skills/revisar/          comando que chama o revisor
+skills/testar/           comando que chama o qa
+agents/                  revisor e qa
 hooks/                   lembrete enviado no início de cada sessão
 ```
 
 ## Novidades
+
+### 1.4.0
+
+- Combina o comportamento por exemplos concretos antes de codar.
+- Chama o `revisor` sempre que muda uma regra em área sensível, e uma vez no final de tarefa grande, em vez de a cada etapa.
+- Repete os testes quando há servidor, rede, pedidos simultâneos ou tempo envolvidos.
+- Comandos `/codecraft:revisar` e `/codecraft:testar`.
+- Ficha do projeto, para não redescobrir nem errar de novo.
 
 ### 1.3.0
 

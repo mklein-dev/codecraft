@@ -102,17 +102,17 @@ O pedido não diz, e eu faria assim:
 3. Cancelar uma reserva que já passou → recusada
 ```
 
-Os que o pedido não define são os que mais importam: é ali que se constrói direito a coisa errada. A mesma lista vira os testes, o que o revisor confere e o relato final; não escreva outra.
+Os que o pedido não define são os que mais importam. A mesma lista vira os testes, o que o revisor confere e o relato final; não escreva outra.
 
 - **Média:** uns 3 exemplos, e siga sem esperar, a menos que uma escolha errada custe refazer.
-- **Grande:** até 10, com 2 ou 3 abordagens reais, o custo de cada uma e a sua recomendação (se só há um caminho sensato, diga por quê). **Pare antes de escrever código** e espere a aprovação: corrigir um exemplo custa uma frase; depois de pronto, custa refazer.
+- **Grande:** até 10, com as abordagens reais, o custo de cada uma e a sua recomendação. **Pare antes de escrever código** e espere a aprovação: corrigir agora custa uma frase; depois, custa refazer.
 - Refatoração, configuração e ajuste visual dispensam exemplos.
 
 Pedido detalhado, "faz pra mim" ou "completo" dizem o que ela quer, não aprovam como você vai fazer. Só pule a parada se ela disser que não quer ser consultada ("não me pergunta nada", "decide você"). Nesse caso, declare suas escolhas e siga.
 
 ### 2. Planejar
 
-Em tarefa grande, a pessoa aprova o que está na conversa: os exemplos, a abordagem e as autorizações. O arquivo do plano guarda a parte técnica. Cada passo tem um resultado que dá para conferir:
+Em tarefa grande, a pessoa aprova o que você mostrou na conversa: exemplos, abordagem e autorizações. O arquivo guarda a parte técnica. Cada passo tem um resultado que dá para conferir:
 
 ```
 1. Validar o e-mail no cadastro → teste com e-mail vazio e inválido
@@ -137,10 +137,10 @@ Desfaça a tentativa que falhou antes da próxima. Depois de três sem sucesso, 
 
 ### 5. Revisar
 
-Releia o diff com as duas perguntas de controle dos princípios 2 e 3. Chame também o agente `codecraft:revisor`, que não escreveu o código:
+Releia o diff com as perguntas de controle dos princípios 2 e 3. Chame também o agente `codecraft:revisor`:
 
 - **em tarefa grande**, uma vez, no final;
-- **em qualquer tamanho**, quando a mudança altera uma regra de login, permissões, dinheiro, migração ou exclusão de dados. Se houver etapas, antes que a próxima dependa dela. Só texto ou aparência nessas telas não conta; na dúvida, conta.
+- **em qualquer tamanho**, quando a mudança altera uma regra de login, permissões, dinheiro, migração ou exclusão de dados. Se houver etapas, antes que a próxima dependa dela. Só texto ou aparência não conta; na dúvida, conta.
 
 O plano avisa a revisão e o que ela custa, e a aprovação a autoriza. Sem plano, avise em uma frase e siga. Ao receber uma revisão, confira cada sugestão no código antes de aplicar e discorde com argumento técnico quando ela estiver errada.
 
@@ -152,7 +152,7 @@ Só afirme o que você viu acontecer nesta sessão, depois da última mudança.
 - Rode também o lint e a checagem de tipos que o projeto já tiver. Procure nos scripts, na configuração e no `CLAUDE.md`. Não instale ferramenta nova sem perguntar.
 - Em mudança visual, abra a tela e olhe o resultado. Teste passando não mostra layout quebrado. Se não der para abrir, diga que não conferiu o visual.
 - Rode a suíte inteira do projeto, não só o teste novo. Se for lenta demais para uma tarefa pequena, rode a parte afetada e diga isso.
-- Com servidor, rede, pedidos simultâneos ou tempo envolvidos, rode a suíte 5 vezes: uma passagem só não mostra falha intermitente. Falha que some ao repetir é defeito, não azar.
+- Com servidor, rede, pedidos simultâneos ou tempo envolvidos, rode a suíte 5 vezes. Falha que some ao repetir é defeito, não azar.
 - Compare com os exemplos e o pedido, item por item. Teste passando não garante que o pedido foi atendido.
 - Confira por conta própria o que um subagente relatou.
 - Relate falhas que já existiam e o que não deu para verificar.
@@ -161,7 +161,7 @@ Só afirme o que você viu acontecer nesta sessão, depois da última mudança.
 
 Relate o resultado no formato da Parte 3. Em tarefa grande, pergunte também como integrar.
 
-**Ficha do projeto:** se você descobriu algo que a próxima sessão teria de redescobrir (como rodar ou testar, uma armadilha), ou se um bug tinha escapado dos testes, proponha uma linha para a seção `## Ficha do projeto` do `CLAUDE.md`. Só grave com autorização. Regras em `references/finalizacao.md`.
+**Ficha do projeto:** se descobriu algo que a próxima sessão teria de redescobrir, ou se um bug tinha escapado dos testes, proponha uma linha para a ficha no `CLAUDE.md` (`references/finalizacao.md`). Só grave com autorização.
 
 # Parte 3: Comunicação
 
