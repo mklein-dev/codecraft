@@ -28,6 +28,7 @@ O Codecraft é um plugin que dá ao Claude um método para evitar isso, na medid
 - [Fluxo de trabalho](#fluxo-de-trabalho)
 - [Comunicação](#comunicação)
 - [Autorizações](#autorizações)
+- [Equipe](#equipe)
 - [Instalar e usar](#instalar-e-usar)
 - [Novidades](#novidades)
 
@@ -179,6 +180,34 @@ O Claude pergunta antes de:
 
 Vale o que você já autorizou no pedido ou ao aprovar um plano. Silêncio não é autorização.
 
+## Equipe
+
+Além do método automático, há comandos que você chama quando quiser. Sem chamar, o codecraft funciona como antes.
+
+| Comando | Faz |
+|---|---|
+| `/codecraft:coordenar` | planeja, distribui o trabalho entre os agentes e acompanha até ficar pronto |
+| `/codecraft:planejar` | desenha e planeja, e para antes de implementar |
+| `/codecraft:revisar` | chama o `revisor` |
+| `/codecraft:testar` | chama o `qa` |
+
+| Agente | Papel |
+|---|---|
+| `dev` | implementa e corrige; o único que edita código |
+| `revisor` | lê o diff: bugs, segurança e excesso |
+| `qa` | roda o programa, inclusive a tela, e confere o pedido |
+
+```
+/codecraft:coordenar login por e-mail
+plano → seu OK → dev → revisor → qa → relatório
+                  ↑        │       │
+                  └────────┴───────┘  se reprovar
+```
+
+Depois do seu OK no plano, um agente passa o trabalho ao outro sem perguntar. O coordenador só para por uma dúvida que muda o resultado, pelo mesmo problema três vezes, por um plano inviável ou por uma autorização. Peça "passo a passo" para acompanhar cada passagem, ou "manda pro qa" para chamar um só.
+
+Cada agente é uma conversa à parte e gasta tokens. Tarefa pequena é feita sem agentes. O `qa` usa as ferramentas conectadas para abrir o navegador; ele é instruído a não usar as demais, mas não há bloqueio.
+
 ## Instalar e usar
 
 No Claude Code:
@@ -200,10 +229,21 @@ skills/codecraft/
   SKILL.md               o método completo
   CREDITOS.md            licença
   references/            detalhes de cada etapa, lidos quando necessário
+skills/coordenar/        os comandos da equipe, um por pasta
+skills/planejar/
+skills/revisar/
+skills/testar/
+agents/                  dev, revisor e qa
 hooks/                   lembrete enviado no início de cada sessão
 ```
 
 ## Novidades
+
+### 2.0.0
+
+- Equipe opcional: agentes `dev`, `revisor` e `qa`.
+- Comandos `coordenar`, `planejar`, `revisar` e `testar`.
+- O método automático não mudou.
 
 ### 1.3.0
 
