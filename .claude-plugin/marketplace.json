@@ -1,0 +1,11 @@
+{
+  "name": "codecraft",
+  "owner": { "name": "mklein-dev" },
+  "plugins": [
+    {
+      "name": "codecraft",
+      "source": "./",
+      "description": "Método de trabalho para código, com processo proporcional ao tamanho da tarefa."
+    }
+  ]
+}
