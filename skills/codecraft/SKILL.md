@@ -81,7 +81,7 @@ Dinheiro, login, permissões, migração ou exclusão de dados sobem um nível, 
 
 | Etapa | Pequena | Média | Grande | Detalhes |
 |---|---|---|---|---|
-| 1. Desenhar | não | só se houver decisão em aberto | sim, com aprovação | `references/desenho-e-plano.md` |
+| 1. Desenhar | não | exemplos na conversa | exemplos e abordagem, com aprovação | `references/desenho-e-plano.md` |
 | 2. Planejar | não | 2 a 5 passos na conversa | arquivo de plano, com aprovação | `references/desenho-e-plano.md` |
 | 3. Implementar com testes | sim | sim | sim | `references/testes.md` |
 | 4. Depurar | se houver falha | se houver falha | se houver falha | `references/depuracao.md` |
@@ -93,13 +93,26 @@ Leia o arquivo de detalhes ao entrar na etapa: sempre em tarefa grande; nas outr
 
 ### 1. Desenhar
 
-Entenda o que a pessoa quer e por quê. Apresente 2 ou 3 abordagens reais, o custo de cada uma e a sua recomendação. Se só há um caminho sensato, diga por quê. **Em tarefa grande, pare antes de escrever código.** Mostre o desenho e o plano juntos, com as escolhas que o pedido deixou em aberto, e espere a aprovação: corrigir uma escolha no plano custa uma frase; depois de pronto, custa refazer.
+Entenda o que a pessoa quer e por quê. **Combine o comportamento por exemplos**, com nomes e valores, nas palavras dela:
+
+```
+1. Ana reserva a sala Azul das 10h às 11h → aceita
+2. Beto tenta a Azul às 10h30 → recusada
+O pedido não diz, e eu faria assim:
+3. Cancelar uma reserva que já passou → recusada
+```
+
+Os que o pedido não define são os que mais importam: é ali que se constrói direito a coisa errada. A mesma lista vira os testes, o que o revisor confere e o relato final; não escreva outra.
+
+- **Média:** uns 3 exemplos, e siga sem esperar, a menos que uma escolha errada custe refazer.
+- **Grande:** até 10, com 2 ou 3 abordagens reais, o custo de cada uma e a sua recomendação (se só há um caminho sensato, diga por quê). **Pare antes de escrever código** e espere a aprovação: corrigir um exemplo custa uma frase; depois de pronto, custa refazer.
+- Refatoração, configuração e ajuste visual dispensam exemplos.
 
 Pedido detalhado, "faz pra mim" ou "completo" dizem o que ela quer, não aprovam como você vai fazer. Só pule a parada se ela disser que não quer ser consultada ("não me pergunta nada", "decide você"). Nesse caso, declare suas escolhas e siga.
 
 ### 2. Planejar
 
-Cada passo tem um resultado que dá para conferir:
+Em tarefa grande, a pessoa aprova o que está na conversa: os exemplos, a abordagem e as autorizações. O arquivo do plano guarda a parte técnica. Cada passo tem um resultado que dá para conferir:
 
 ```
 1. Validar o e-mail no cadastro → teste com e-mail vazio e inválido
@@ -110,7 +123,7 @@ Em tarefa média, mostre o plano e siga, sem esperar resposta, a menos que haja 
 
 ### 3. Implementar com testes
 
-Para todo comportamento novo ou alterado: **escreva o teste → veja falhar pelo motivo certo → escreva o mínimo para passar → veja passar → limpe**. Um teste que nasce passando não prova que detecta o problema.
+Para todo comportamento novo ou alterado: **escreva o teste → veja falhar pelo motivo certo → escreva o mínimo para passar → veja passar → limpe**. Cada exemplo combinado vira pelo menos um teste. Um teste que nasce passando não prova que detecta o problema.
 
 Ficam de fora: protótipo descartável, código gerado, configuração, ajuste visual e texto. Esses você verifica rodando e olhando.
 
@@ -134,7 +147,7 @@ Só afirme o que você viu acontecer nesta sessão, depois da última mudança.
 - Rode também o lint e a checagem de tipos que o projeto já tiver. Procure nos scripts, na configuração e no `CLAUDE.md`. Não instale ferramenta nova sem perguntar.
 - Em mudança visual, abra a tela e olhe o resultado. Teste passando não mostra layout quebrado. Se não der para abrir, diga que não conferiu o visual.
 - Rode a suíte inteira do projeto, não só o teste novo. Se for lenta demais para uma tarefa pequena, rode a parte afetada e diga isso.
-- Compare com o pedido, item por item. Teste passando não garante que o pedido foi atendido.
+- Compare com os exemplos e o pedido, item por item. Teste passando não garante que o pedido foi atendido.
 - Confira por conta própria o que um subagente relatou.
 - Relate falhas que já existiam e o que não deu para verificar.
 

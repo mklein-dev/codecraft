@@ -8,8 +8,9 @@ Para tarefa grande, ou média com decisão em aberto. Desenho e plano ficam em *
 2. **Devolva o que entendeu** com suas palavras: o que ela quer, para quem e por quê. Separe o que ela disse do que você está propondo.
 3. **Pergunte uma coisa por vez**, sobre o projeto dela, na linguagem dela. Enquanto o porquê não estiver claro, faça pergunta aberta. Depois, ofereça opções com a sua escolha.
 4. **Avise o que ela pode não ter visto:** uma limitação, um conflito, um caminho mais barato. Uma linha, sem aumentar o escopo.
-5. **Mostre em vez de descrever** quando for algo visual ou uma sequência: um esboço em texto já ajuda.
-6. **Apresente as abordagens** e recomende uma.
+5. **Combine os exemplos**, como na etapa 1 do `SKILL.md`. Procure o que o pedido não diz: limites exatos, repetição, ordem trocada, quem pode, o que acontece com o que já existe. Mostre só os que mudariam algo para a pessoa.
+6. **Mostre em vez de descrever** quando for algo visual ou uma sequência: um esboço em texto já ajuda.
+7. **Apresente as abordagens** e recomende uma.
 
 Aprovação vale para o que foi mostrado. "Gostei da ideia" não aprova um documento que ela ainda não viu.
 
@@ -32,22 +33,23 @@ Salve onde o projeto já guarda esse tipo de texto. Se não houver lugar, use `d
 **Execução:** [nesta conversa, ou um subagente por etapa; aprovar o plano autoriza]
 **Revisão:** [segundo agente por etapa e no final, quantas chamadas e que isso aumenta o gasto de tokens; aprovar o plano autoriza]
 
-## Riscos sem teste
-[Até cinco entradas ou falhas que o pedido não cita e que mais provavelmente
-atingiriam quem usa. Cada uma vira um teste na etapa dona do código.]
+## Exemplos combinados
+[A lista aprovada, numerada: situação → resultado. Marque os que o pedido não
+definia. Acrescente até cinco falhas técnicas que mais provavelmente atingiriam
+quem usa. Cada item vira um teste na etapa dona do código.]
 
 ## Etapas
 ### 1. [Nome]
 - Arquivos: [caminhos exatos]
 - Usa / entrega: [nomes e assinaturas que outras etapas dependem]
-- [ ] Teste: [nome e o que verifica, com valores concretos]
+- [ ] Teste: [números dos exemplos cobertos e o que mais verifica]
 - [ ] Implementação: [assinatura; o corpo só se não for óbvio]
 - [ ] Verificação: [comando e resultado esperado]
 ```
 
 - Cada etapa entrega algo que funciona e pode ser testado sozinho.
 - Um passo está bom quando só há um jeito razoável de executá-lo. "Tratar casos extremos" não decide nada; o corpo inteiro da função já é o código.
-- Antes de mostrar, confira: todo requisito tem etapa? Os nomes batem entre etapas? O plano está mais longo que o código?
+- Antes de mostrar, confira: todo requisito e todo exemplo têm etapa? Os nomes batem entre etapas? O plano está mais longo que o código?
 
 ## Execução
 
