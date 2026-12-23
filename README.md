@@ -170,7 +170,7 @@ Relatar o resultado. Em tarefa grande, perguntar como integrar: juntar localment
 
 ## Comunicação
 
-**Durante o trabalho, silêncio.** O Claude só escreve para uma pergunta, um bloqueio, um risco, uma mudança no combinado ou um custo alto inesperado.
+**Durante o trabalho, silêncio.** O Claude só escreve para mostrar os exemplos e o plano, uma pergunta, um bloqueio, um risco, uma mudança no combinado ou um custo alto inesperado.
 
 **No final, a resposta vem primeiro:**
 

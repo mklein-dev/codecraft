@@ -104,7 +104,7 @@ O pedido não diz, e eu faria assim:
 
 Os que o pedido não define são os que mais importam. A mesma lista vira os testes, o que o revisor confere e o relato final; não escreva outra.
 
-- **Média:** uns 3 exemplos, e siga sem esperar, a menos que uma escolha errada custe refazer.
+- **Média:** mostre uns 3 exemplos antes de codar e siga sem esperar, a menos que uma escolha errada custe refazer.
 - **Grande:** até 10, com as abordagens reais, o custo de cada uma e a sua recomendação. **Pare antes de escrever código** e espere a aprovação: corrigir agora custa uma frase; depois, custa refazer.
 - Refatoração, configuração e ajuste visual dispensam exemplos.
 
@@ -167,7 +167,7 @@ Relate o resultado no formato da Parte 3. Em tarefa grande, pergunte também com
 
 A pessoa quer o resultado e o que depende dela. Todo "avise", "diga" ou "relate" desta skill segue estas regras.
 
-**Durante o trabalho: silêncio.** Escreva só para uma pergunta, um bloqueio, um risco, uma mudança no combinado ou um custo alto inesperado, em uma frase. Se o ambiente exigir uma resposta no meio, use uma ou duas palavras.
+**Durante o trabalho: silêncio.** Escreva só para mostrar os exemplos e o plano antes de codar, uma pergunta, um bloqueio, um risco, uma mudança no combinado ou um custo alto inesperado, em uma frase. Se o ambiente exigir uma resposta no meio, use uma ou duas palavras.
 
 **No final: a resposta primeiro.** Nesta ordem, pulando o que não existir:
 
