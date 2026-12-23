@@ -13,6 +13,7 @@ O Codecraft é um plugin que dá ao Claude um método para evitar isso, na medid
 | Alterar o que estava funcionando | Mexe só no necessário e confere quem mais usa |
 | Dizer "pronto" sem testar | Só afirma o que viu acontecer, e chama um revisor quando o erro custa caro |
 | Encher a tela de relatos | Fica em silêncio e entrega o resultado |
+| Repetir o mesmo erro na próxima sessão | Propõe anotar na ficha do projeto o que deu errado |
 
 **Instale em dois comandos** e peça o que você já pediria:
 
@@ -24,12 +25,15 @@ O Codecraft é um plugin que dá ao Claude um método para evitar isso, na medid
 ## Sumário
 
 - [Como funciona](#como-funciona)
+- [Um exemplo do começo ao fim](#um-exemplo-do-começo-ao-fim)
 - [Princípios](#princípios)
 - [Fluxo de trabalho](#fluxo-de-trabalho)
 - [Comunicação](#comunicação)
 - [Autorizações](#autorizações)
-- [Revisor, QA e ficha do projeto](#revisor-qa-e-ficha-do-projeto)
+- [Revisor e QA](#revisor-e-qa)
+- [Ficha do projeto](#ficha-do-projeto)
 - [Instalar e usar](#instalar-e-usar)
+- [Estrutura](#estrutura)
 - [Novidades](#novidades)
 
 ## Como funciona
@@ -42,6 +46,28 @@ O método tem quatro partes:
 4. **Autorizações:** o que ele precisa perguntar antes de fazer.
 
 Se houver conflito, a ordem de prioridade é: seu pedido, instruções do projeto (`CLAUDE.md`), princípios e fluxo.
+
+Quem planeja, escreve, testa e entrega é a mesma sessão, sem perder contexto no caminho. Um segundo agente, o `revisor`, entra quando o erro custa caro.
+
+## Um exemplo do começo ao fim
+
+Você pede: *"Faz uma página para reservar as salas de reunião."* É uma tarefa grande, então o Claude para antes de codar e mostra algo assim:
+
+> 1. Ana reserva a Azul das 10h às 11h → aceita
+> 2. Beto tenta a Azul às 10h30 → recusada
+>
+> O pedido não diz, e eu faria assim:
+>
+> 3. São 14h10 e alguém reserva a partir das 14h → recusada
+> 4. Ana cancela uma reserva que já começou → recusado
+>
+> A página abre só no seu computador ou para o escritório todo?
+
+Você responde: *"A 4 pode aceitar. Só no meu computador. Pode seguir."*
+
+Daí em diante ele vai até o fim: transforma os exemplos em testes, escreve o código, chama o `revisor`, corrige o que ele achar e confere na tela. Só volta a falar com você se surgir uma dúvida que muda o resultado ou algo que precise de autorização.
+
+No final, diz quais exemplos funcionam, o que não conseguiu verificar e pergunta como integrar.
 
 ## Princípios
 
@@ -125,13 +151,13 @@ O pedido não diz, e eu faria assim:
 3. Cancelar uma reserva que já passou → recusada
 ```
 
-Você corrige com uma frase, sem ler nada técnico. A mesma lista vira os testes, o que o revisor confere e o relatório final.
+O que o pedido não diz é onde mais se constrói a coisa errada, por isso vem separado. Você corrige com uma frase, sem ler nada técnico. A mesma lista vira os testes, o que o revisor confere e o relatório final.
 
-Em tarefa grande, vêm junto as abordagens com o custo de cada uma e uma recomendação, e nenhum código é escrito antes da aprovação. Para pular essa parada, diga algo como "decide você".
+Em tarefa média, os exemplos aparecem e o trabalho segue, a menos que uma escolha errada custe refazer. Em tarefa grande, vêm junto as abordagens com o custo de cada uma e uma recomendação, e nenhum código é escrito antes da aprovação. Para pular essa parada, diga algo como "decide você". Refatoração, configuração e ajuste visual dispensam exemplos.
 
 ### 2. Planejar
 
-Cada passo tem um resultado que dá para conferir. Em tarefa grande, a parte técnica fica em um documento, com o que fica fora do escopo, os exemplos e as etapas.
+Cada passo tem um resultado que dá para conferir. Em tarefa grande, você aprova o que aparece na conversa: os exemplos, a abordagem e as autorizações. A parte técnica fica em um documento, com o que fica fora do escopo e as etapas.
 
 ### 3. Implementar com testes
 
@@ -142,6 +168,8 @@ O ciclo para todo comportamento novo ou alterado:
 3. Escrever o mínimo para passar.
 4. Ver passar.
 5. Limpar o código escrito.
+
+Cada exemplo combinado vira pelo menos um teste.
 
 Um bom teste aponta um defeito real, tem o valor esperado escrito à mão e usa o código de verdade. Protótipo descartável, configuração, ajuste visual e texto são conferidos rodando e olhando.
 
@@ -156,17 +184,26 @@ Nenhuma correção antes de conhecer a causa:
 
 Depois de três tentativas sem sucesso, o Claude para e discute, porque o problema provavelmente está no desenho.
 
+Se o bug já tinha passado por testes ou revisão, ele também diz por que escapou e propõe anotar isso na ficha do projeto.
+
 ### 5. Revisar
 
 O diff é relido em toda tarefa. O `revisor`, um segundo agente que não escreveu o código, entra no final de tarefa grande e, em qualquer tamanho, quando a mudança altera uma regra de login, permissões, dinheiro, migração ou exclusão de dados. O plano avisa isso e o custo, e aprovar o plano autoriza; sem plano, o Claude avisa e segue. Cada sugestão é conferida no código antes de ser aplicada.
 
 ### 6. Verificar
 
-Só se afirma o que foi visto acontecer, depois da última mudança: rodar os testes ou o programa, rodar o lint e a checagem de tipos que o projeto já tiver, abrir a tela em mudança visual, repetir a suíte 5 vezes quando há servidor, rede, pedidos simultâneos ou tempo envolvidos, comparar com os exemplos e o pedido item por item e relatar o que não deu para verificar.
+Só se afirma o que foi visto acontecer, depois da última mudança:
+
+- rodar os testes, o build ou o programa, e ler a saída;
+- rodar o lint e a checagem de tipos que o projeto já tiver;
+- abrir a tela em mudança visual;
+- repetir a suíte 5 vezes quando há servidor, rede, pedidos simultâneos ou tempo envolvidos, porque uma passagem só não mostra falha intermitente;
+- comparar com os exemplos e o pedido, item por item;
+- relatar o que não deu para verificar.
 
 ### 7. Finalizar
 
-Relatar o resultado. Em tarefa grande, perguntar como integrar: juntar localmente, abrir um PR ou deixar a branch como está.
+Relatar o resultado. Em tarefa grande, perguntar como integrar: juntar localmente, abrir um PR ou deixar a branch como está. Se algo novo foi descoberto sobre o projeto, propor uma linha para a ficha.
 
 ## Comunicação
 
@@ -191,18 +228,39 @@ O Claude pergunta antes de:
 
 Vale o que você já autorizou no pedido ou ao aprovar um plano. Silêncio não é autorização.
 
-## Revisor, QA e ficha do projeto
+## Revisor e QA
 
-Dois agentes conferem o trabalho sem editar código. O `revisor` é chamado pelo método, como explicado acima. O `qa` só entra quando você pede.
+Dois agentes conferem o trabalho. Eles começam sem o histórico da conversa, e por isso enxergam o que quem escreveu deixou passar. Nenhum dos dois edita código: apontam, e a sessão principal corrige.
 
-| Comando | Faz |
-|---|---|
-| `/codecraft:revisar` | o `revisor` lê a mudança atual, ou o projeto todo se você pedir: bugs, segurança e excesso |
-| `/codecraft:testar` | o `qa` roda o programa, inclusive a tela, e confere o pedido item por item |
+| | `revisor` | `qa` |
+|---|---|---|
+| **O que faz** | lê o código | usa o programa |
+| **Procura** | bugs, falhas de segurança, perda de dados, testes fracos e excesso | item do pedido que não funciona, entrada vazia, inválida, repetida ou no limite, tela quebrada no celular ou no computador |
+| **Responde** | `APROVADO` ou `REPROVADO`, com arquivo, linha, efeito e correção sugerida | `APROVADO`, `REPROVADO` ou `INCOMPLETO`, com a prova de cada item |
+| **Quando entra** | sozinho, no final de tarefa grande e ao mudar regra em área sensível; ou com `/codecraft:revisar` | só com `/codecraft:testar` |
 
-Cada chamada é uma conversa à parte e gasta tokens. O `qa` usa as ferramentas conectadas para abrir o navegador; ele é instruído a não usar as demais, mas não há bloqueio.
+Os comandos aceitam um alvo: `/codecraft:revisar o projeto todo`, `/codecraft:testar o cadastro`. Sem alvo, valem para a mudança atual. Eles relatam e não corrigem nada sem você pedir.
 
-**Ficha do projeto:** até 10 linhas no `CLAUDE.md` com como rodar, como testar, o que é sensível e o que já deu errado. Quando descobre algo novo ou um bug escapou dos testes, o Claude propõe a linha, e só grava se você aprovar.
+**O que saber antes:**
+
+- Cada chamada é uma conversa à parte e gasta tokens. O `qa` costuma gastar mais, porque usa o programa de verdade.
+- A proibição de editar não é um bloqueio completo, porque os dois têm acesso ao terminal.
+- O `qa` usa as ferramentas conectadas para abrir o navegador. Ele é instruído a não usar as demais, mas não há bloqueio.
+- Aprovado não quer dizer sem defeito. Em algo que lida com dinheiro ou dados de clientes, vale também a revisão de uma pessoa.
+
+## Ficha do projeto
+
+Uma seção curta no `CLAUDE.md` do seu projeto, com o que o Claude teria de redescobrir a cada sessão:
+
+```markdown
+## Ficha do projeto
+- Rodar: python app.py --porta 8765
+- Testar: python -m unittest (5 vezes se mexer no servidor)
+- Área sensível: cancelamento de reservas
+- Já deu errado: responder sem ler o corpo do pedido derruba a conexão no Windows
+```
+
+Quando descobre algo novo, ou quando um bug escapou dos testes, o Claude propõe a linha e só grava se você aprovar. São até 10 linhas, sem senhas nem dados de clientes. Os agentes também a leem.
 
 ## Instalar e usar
 
@@ -215,7 +273,30 @@ No Claude Code:
 
 Depois, abra uma sessão nova e peça normalmente: "cria essa tela", "tá dando erro", "refatora isso". Não precisa chamar a skill: no início de cada sessão, o plugin avisa o Claude para usá-la em tarefas de código.
 
-Se em algum pedido o método não for seguido, chame com `/codecraft:codecraft`.
+| Comando | Quando usar |
+|---|---|
+| `/codecraft:codecraft` | se em algum pedido o método não for seguido |
+| `/codecraft:revisar` | para ter uma segunda opinião sobre o código |
+| `/codecraft:testar` | para conferir se o pedido funciona de verdade |
+
+### Atualizar
+
+O Claude Code não atualiza plugins de terceiros sozinho, a menos que você ligue essa opção. Para pegar a versão nova:
+
+```
+/plugin marketplace update codecraft
+```
+
+Depois abra `/plugin`, vá em **Installed**, escolha o codecraft e **Update now**. Rode `/reload-plugins` ou abra uma sessão nova.
+
+### Voltar para a 1.3.0
+
+Remova o marketplace em `/plugin` e adicione de novo, preso à versão:
+
+```
+/plugin marketplace add mklein-dev/codecraft#v1.3.0
+/plugin install codecraft@codecraft
+```
 
 ## Estrutura
 
@@ -238,8 +319,9 @@ hooks/                   lembrete enviado no início de cada sessão
 - Combina o comportamento por exemplos concretos antes de codar.
 - Chama o `revisor` sempre que muda uma regra em área sensível, e uma vez no final de tarefa grande, em vez de a cada etapa.
 - Repete os testes quando há servidor, rede, pedidos simultâneos ou tempo envolvidos.
-- Comandos `/codecraft:revisar` e `/codecraft:testar`.
-- Ficha do projeto, para não redescobrir nem errar de novo.
+- Traz os agentes `revisor` e `qa`, com os comandos `/codecraft:revisar` e `/codecraft:testar`.
+- Propõe a ficha do projeto e, quando um bug escapa, diz por quê.
+- Encurta as regras de comunicação.
 
 ### 1.3.0
 
