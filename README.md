@@ -125,11 +125,11 @@ Depois de três tentativas sem sucesso, o Claude para e discute, porque o proble
 
 ### 5. Revisar
 
-O diff é relido em toda tarefa. Em tarefa grande, a revisão é feita por quem não escreveu o código, ao fim de cada etapa e no conjunto. Cada sugestão é conferida no código antes de ser aplicada.
+O diff é relido em toda tarefa. Em tarefa grande, um segundo agente, que não escreveu o código, revisa cada etapa e o conjunto. O plano avisa isso e o custo, e aprovar o plano autoriza. Cada sugestão é conferida no código antes de ser aplicada.
 
 ### 6. Verificar
 
-Só se afirma o que foi visto acontecer, depois da última mudança: rodar os testes ou o programa, comparar com o pedido item por item e relatar o que não deu para verificar.
+Só se afirma o que foi visto acontecer, depois da última mudança: rodar os testes ou o programa, rodar o lint e a checagem de tipos que o projeto já tiver, abrir a tela em mudança visual, comparar com o pedido item por item e relatar o que não deu para verificar.
 
 ### 7. Finalizar
 

@@ -30,6 +30,7 @@ Salve onde o projeto já guarda esse tipo de texto. Se não houver lugar, use `d
 **Abordagens:** [as consideradas, a escolhida e por quê]
 **Git:** [branch proposto e um commit por etapa; aprovar o plano autoriza]
 **Execução:** [nesta conversa, ou um subagente por etapa; aprovar o plano autoriza]
+**Revisão:** [segundo agente por etapa e no final, quantas chamadas e que isso aumenta o gasto de tokens; aprovar o plano autoriza]
 
 ## Riscos sem teste
 [Até cinco entradas ou falhas que o pedido não cita e que mais provavelmente

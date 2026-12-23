@@ -121,13 +121,15 @@ Desfaça a tentativa que falhou antes da próxima. Depois de três sem sucesso, 
 
 ### 5. Revisar
 
-Releia o diff com as duas perguntas de controle dos princípios 2 e 3. Em tarefa grande, peça revisão a quem não escreveu o código ao fim de cada etapa, antes que a próxima dependa dela, e do conjunto no final. Ao receber uma revisão, confira cada sugestão no código antes de aplicar e discorde com argumento técnico quando ela estiver errada.
+Releia o diff com as duas perguntas de controle dos princípios 2 e 3. Em tarefa grande, peça revisão a quem não escreveu o código (um segundo agente) ao fim de cada etapa, antes que a próxima dependa dela, e do conjunto no final. O plano avisa essa revisão e o que ela custa, e a aprovação do plano a autoriza. Ao receber uma revisão, confira cada sugestão no código antes de aplicar e discorde com argumento técnico quando ela estiver errada.
 
 ### 6. Verificar
 
 Só afirme o que você viu acontecer nesta sessão, depois da última mudança.
 
 - Rode o que prova a afirmação (testes, build, o próprio programa) e leia a saída.
+- Rode também o lint e a checagem de tipos que o projeto já tiver. Procure nos scripts, na configuração e no `CLAUDE.md`. Não instale ferramenta nova sem perguntar.
+- Em mudança visual, abra a tela e olhe o resultado. Teste passando não mostra layout quebrado. Se não der para abrir, diga que não conferiu o visual.
 - Rode a suíte inteira do projeto, não só o teste novo. Se for lenta demais para uma tarefa pequena, rode a parte afetada e diga isso.
 - Compare com o pedido, item por item. Teste passando não garante que o pedido foi atendido.
 - Confira por conta própria o que um subagente relatou.
