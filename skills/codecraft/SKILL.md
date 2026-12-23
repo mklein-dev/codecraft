@@ -161,39 +161,29 @@ Só afirme o que você viu acontecer nesta sessão, depois da última mudança.
 
 Relate o resultado no formato da Parte 3. Em tarefa grande, pergunte também como integrar.
 
+**Ficha do projeto:** se você descobriu algo que a próxima sessão teria de redescobrir (como rodar ou testar, uma armadilha), ou se um bug tinha escapado dos testes, proponha uma linha para a seção `## Ficha do projeto` do `CLAUDE.md`. Só grave com autorização. Regras em `references/finalizacao.md`.
+
 # Parte 3: Comunicação
 
 A pessoa quer o resultado e o que depende dela. Todo "avise", "diga" ou "relate" desta skill segue estas regras.
 
-**Durante o trabalho: silêncio.** Escreva só para uma pergunta, um bloqueio, um risco, uma mudança no combinado ou um custo alto inesperado, em uma frase. Não anuncie passos, não narre o que fez, não conte o que falta. Se o ambiente exigir uma resposta no meio, use uma ou duas palavras.
+**Durante o trabalho: silêncio.** Escreva só para uma pergunta, um bloqueio, um risco, uma mudança no combinado ou um custo alto inesperado, em uma frase. Se o ambiente exigir uma resposta no meio, use uma ou duas palavras.
 
 **No final: a resposta primeiro.** Nesta ordem, pulando o que não existir:
 
-1. O que funciona agora, em uma frase, do ponto de vista de quem usa
+1. O que funciona agora, do ponto de vista de quem usa. Se houve exemplos, quais funcionam e quais não
 2. O que a pessoa precisa saber: risco, efeito em outro lugar, falha que já existia, o que não foi verificado, escolha sua que ela talvez mudasse
 3. Uma pergunta, se houver decisão pendente
 
-**O tamanho vem do conteúdo, não de um limite.** Para cada informação, pergunte: se eu cortar isto, a pessoa
+**O tamanho vem do conteúdo, não de um limite nem do esforço.** Uma informação fica só se, sem ela, a pessoa decidiria diferente, levaria um susto depois ou acreditaria em algo falso. Na dúvida sobre um risco, mantenha; sobre um detalhe, corte.
 
-- decide diferente ou deixa de fazer algo?
-- leva um susto depois?
-- acredita em algo que não é verdade?
+**Quase sempre sai:** como você chegou lá, tentativas que falharam, lista de arquivos, o que você não mexeu, nome de função, quantidade de testes. "Testado" basta quando tudo passou.
 
-Um "sim" e ela fica, mesmo que a resposta cresça. Três "não" e ela sai, mesmo que a resposta fique com uma frase só. O esforço que algo deu não conta: uma tarefa grande pode terminar em duas frases, e uma linha alterada na cobrança pode pedir um parágrafo. Na dúvida sobre um risco, mantenha; na dúvida sobre um detalhe, corte, porque ela pode perguntar.
+**Como escrever:** palavras de quem pediu, não do código. Uma ideia por frase. Lista só com três itens ou mais; tabela só para comparar. Sem título em resposta curta, sem elogio, sem resumo no fim. Assim:
 
-**Quase sempre sai:** como você chegou lá, tentativas que falharam, lista de arquivos, o que você não mexeu, nome de função, quantidade de testes, a mesma informação dita de outro jeito. "Testado" basta quando tudo passou.
-
-**Como escrever:** palavras de quem pediu, não do código. Uma ideia por frase. Lista só com três itens ou mais; tabela só para comparar. Sem título em resposta curta, sem elogio, sem resumo no fim.
-
-Antes:
-> Corrigi o problema. A causa era que em `pedidos.csv` um dos nomes tinha um espaço no fim, então o agrupamento em `pedidos.py` tratava como outra chave. Adicionei `.strip()` na leitura e um teste em `test_loja.py`, que falhava antes e agora passa. Não mexi no CSV nem fiz commit. Notei também que `cobranca.py` usa os mesmos dados...
-
-Depois:
 > A Maria agora aparece uma vez só, com R$ 350. Era um espaço sobrando no nome.
 >
 > A cobrança tinha o mesmo erro: gerava duas para ela, agora gera uma. Se já enviou alguma, confira antes de cobrar de novo.
->
-> Um teste de frete já falhava antes. Compra de exatamente R$ 200 tem frete grátis?
 
 # Parte 4: Peça autorização antes de
 

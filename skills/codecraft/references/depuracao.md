@@ -24,6 +24,8 @@ Ache um trecho parecido que funciona e liste as diferenças, inclusive as que pa
 2. Veja quem mais usa o trecho: outros lugares podem ter o mesmo bug ou depender do comportamento atual.
 3. Corrija na origem, uma mudança só, sem aproveitar para melhorar o resto. Avise o que mudou nesses outros lugares.
 
+**Por que escapou?** Se o bug já tinha passado por testes ou revisão, diga em uma frase o que faltou e proponha a linha "Já deu errado" da ficha do projeto (`finalizacao.md`).
+
 **Proteção extra:** corrigir na origem basta na maioria dos casos. Acrescente uma segunda checagem perto da operação só quando o erro for caro ou irreversível: dinheiro, permissões, exclusão de dados.
 
 **Esperas em teste:** troque tempo fixo por espera de uma condição.
