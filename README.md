@@ -1,40 +1,35 @@
 # Codecraft
 
-Plugin para o [Claude Code](https://claude.com/claude-code) com um método de trabalho para programação.
+**Faz o Claude Code trabalhar como um programador cuidadoso: entende antes de escrever, escreve só o necessário e só diz que está pronto depois de conferir.**
 
-A ideia central: **o processo deve custar menos do que o erro que ele evita.** Um ajuste simples é feito direto. Uma funcionalidade grande passa por desenho, plano e aprovação antes do código.
+Agentes de IA escrevem código rápido. O problema é o que costuma vir junto: suposições que ninguém confirmou, código maior do que precisava, mudanças que você não pediu e um "está funcionando" que ninguém verificou.
+
+O Codecraft é um plugin que dá ao Claude um método para evitar isso, na medida de cada tarefa. Corrigir um texto não pede reunião. Mexer em cobrança pede plano.
+
+| Sem método, o risco é | Com o Codecraft |
+|---|---|
+| Adivinhar o que você quis dizer | Pergunta quando a resposta muda o que será feito |
+| Construir além do pedido | Faz o mínimo que resolve o problema inteiro |
+| Alterar o que estava funcionando | Mexe só no necessário e confere quem mais usa |
+| Dizer "pronto" sem testar | Só afirma o que viu acontecer |
+| Encher a tela de relatos | Fica em silêncio e entrega o resultado |
+
+**Instale em dois comandos** e peça o que você já pediria:
+
+```
+/plugin marketplace add mklein-dev/codecraft
+/plugin install codecraft@codecraft
+```
 
 ## Sumário
 
-- [Novidades](#novidades)
 - [Como funciona](#como-funciona)
 - [Princípios](#princípios)
 - [Fluxo de trabalho](#fluxo-de-trabalho)
 - [Comunicação](#comunicação)
 - [Autorizações](#autorizações)
 - [Instalar e usar](#instalar-e-usar)
-
-## Novidades
-
-### 1.3.0
-
-- Aponta contradições entre o pedido, o código e a documentação.
-- Evita `try` genérico, que esconde erros.
-- Em lógica e desempenho, faz primeiro a versão correta e só depois otimiza.
-
-### 1.2.0
-
-- Roda o lint e a checagem de tipos que o projeto já tiver.
-- Abre a tela para conferir mudanças visuais.
-- Avisa no plano que um segundo agente vai revisar, e o que isso custa.
-
-### 1.1.0
-
-- A skill não precisa mais ser chamada: o plugin lembra o Claude no início de cada sessão.
-
-### 1.0.0
-
-- Primeira versão: princípios, fluxo por tamanho da tarefa, comunicação e autorizações.
+- [Novidades](#novidades)
 
 ## Como funciona
 
@@ -207,3 +202,25 @@ skills/codecraft/
   references/            detalhes de cada etapa, lidos quando necessário
 hooks/                   lembrete enviado no início de cada sessão
 ```
+
+## Novidades
+
+### 1.3.0
+
+- Aponta contradições entre o pedido, o código e a documentação.
+- Evita `try` genérico, que esconde erros.
+- Em lógica e desempenho, faz primeiro a versão correta e só depois otimiza.
+
+### 1.2.0
+
+- Roda o lint e a checagem de tipos que o projeto já tiver.
+- Abre a tela para conferir mudanças visuais.
+- Avisa no plano que um segundo agente vai revisar, e o que isso custa.
+
+### 1.1.0
+
+- A skill não precisa mais ser chamada: o plugin lembra o Claude no início de cada sessão.
+
+### 1.0.0
+
+- Primeira versão: princípios, fluxo por tamanho da tarefa, comunicação e autorizações.
