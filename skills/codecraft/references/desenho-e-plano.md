@@ -31,7 +31,7 @@ Salve onde o projeto já guarda esse tipo de texto. Se não houver lugar, use `d
 **Abordagens:** [as consideradas, a escolhida e por quê]
 **Git:** [branch proposto e um commit por etapa; aprovar o plano autoriza]
 **Execução:** [nesta conversa, ou um subagente por etapa; aprovar o plano autoriza]
-**Revisão:** [segundo agente por etapa e no final, quantas chamadas e que isso aumenta o gasto de tokens; aprovar o plano autoriza]
+**Revisão:** [`revisor` no final, e nas etapas de área sensível; quantas chamadas e que isso aumenta o gasto de tokens; aprovar o plano autoriza]
 
 ## Exemplos combinados
 [A lista aprovada, numerada: situação → resultado. Marque os que o pedido não
@@ -55,7 +55,7 @@ quem usa. Cada item vira um teste na etapa dona do código.]
 
 - Antes de começar, veja se os testes atuais passam, para não confundir falha antiga com nova. Se falharem, avise.
 - Não trabalhe direto na `main` sem a pessoa pedir. Se ela autorizou branch, crie antes da primeira edição. Só use worktree se ela quiser ou se o ambiente já oferecer.
-- Feche cada etapa antes de abrir a próxima: suíte inteira passando, revisão da etapa (`revisao.md`), problemas críticos e importantes corrigidos. Um erro na etapa 2 custa pouco na etapa 2 e muito na 6.
+- Feche cada etapa antes de abrir a próxima: suíte inteira passando, diff relido e, em área sensível, revisão (`revisao.md`) com os problemas críticos e importantes corrigidos. Um erro na etapa 2 custa pouco na etapa 2 e muito na 6.
 - Marque as caixas do plano ao concluir cada etapa. Se a conversa for resumida, o arquivo e o `git log` dizem onde você parou.
 - Se o plano estiver errado, faça a menor mudança que atenda ao objetivo, anote no documento o que decidiu e por quê, e relate no final.
 - Com cinco etapas ou mais, proponha no plano um subagente novo por etapa, se o ambiente permitir: a conversa longa faz perder detalhes. Passe a cada um a etapa, as restrições e as assinaturas de que ela depende. Rode em sequência; em paralelo, só etapas independentes que não mexem nos mesmos arquivos. Confira o resultado de cada um no diff e nos testes.

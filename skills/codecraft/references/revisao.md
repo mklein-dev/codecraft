@@ -2,13 +2,13 @@
 
 ## Pedir
 
-Em tarefa grande, em dois momentos: ao fim de cada etapa, só o diff dela; e antes de integrar, o conjunto, procurando o que só aparece na junção das etapas. Vale também antes de uma refatoração arriscada ou quando você travou.
+Quando está no `SKILL.md`: no final de tarefa grande, com o conjunto, e sempre que muda uma regra em área sensível. Vale também antes de uma refatoração arriscada ou quando você travou.
 
-Use um subagente novo, se o ambiente permitir. Passe o objetivo, o plano, o diff e os riscos sem teste, não o histórico da conversa: ele deve julgar o resultado, não o seu raciocínio. Sem subagente, faça você mesmo uma leitura separada e avise que foi autorrevisão, que é mais fraca.
+Chame o agente `codecraft:revisor`; se ele não existir no ambiente, um subagente comum com a lista abaixo. Passe o objetivo, os exemplos combinados, o plano e o que revisar, não o histórico da conversa: ele deve julgar o resultado, não o seu raciocínio. Se ele reprovar, corrija e continue o mesmo agente para conferir a correção. Sem subagente, faça você mesmo uma leitura separada e avise que foi autorrevisão, que é mais fraca.
 
 O que olhar:
 
-- Faz o que foi pedido? Falta ou sobra algo?
+- Faz o que foi pedido e o que os exemplos dizem? Falta ou sobra algo?
 - Está mais complexo do que precisa? Há abstração antes da hora?
 - Os testes pegariam um defeito real?
 - Há risco de segurança, perda de dados ou quebra para quem já usa?

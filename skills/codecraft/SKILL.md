@@ -85,7 +85,7 @@ Dinheiro, login, permissões, migração ou exclusão de dados sobem um nível, 
 | 2. Planejar | não | 2 a 5 passos na conversa | arquivo de plano, com aprovação | `references/desenho-e-plano.md` |
 | 3. Implementar com testes | sim | sim | sim | `references/testes.md` |
 | 4. Depurar | se houver falha | se houver falha | se houver falha | `references/depuracao.md` |
-| 5. Revisar | reler o diff | reler o diff | revisor independente, a cada etapa e no final | `references/revisao.md` |
+| 5. Revisar | reler o diff | reler o diff | reler o diff e `revisor` no final | `references/revisao.md` |
 | 6. Verificar | sim | sim | sim | abaixo |
 | 7. Finalizar | relatar | relatar | relatar e perguntar como integrar | `references/finalizacao.md` |
 
@@ -137,7 +137,12 @@ Desfaça a tentativa que falhou antes da próxima. Depois de três sem sucesso, 
 
 ### 5. Revisar
 
-Releia o diff com as duas perguntas de controle dos princípios 2 e 3. Em tarefa grande, peça revisão a quem não escreveu o código (um segundo agente) ao fim de cada etapa, antes que a próxima dependa dela, e do conjunto no final. O plano avisa essa revisão e o que ela custa, e a aprovação do plano a autoriza. Ao receber uma revisão, confira cada sugestão no código antes de aplicar e discorde com argumento técnico quando ela estiver errada.
+Releia o diff com as duas perguntas de controle dos princípios 2 e 3. Chame também o agente `codecraft:revisor`, que não escreveu o código:
+
+- **em tarefa grande**, uma vez, no final;
+- **em qualquer tamanho**, quando a mudança altera uma regra de login, permissões, dinheiro, migração ou exclusão de dados. Se houver etapas, antes que a próxima dependa dela. Só texto ou aparência nessas telas não conta; na dúvida, conta.
+
+O plano avisa a revisão e o que ela custa, e a aprovação a autoriza. Sem plano, avise em uma frase e siga. Ao receber uma revisão, confira cada sugestão no código antes de aplicar e discorde com argumento técnico quando ela estiver errada.
 
 ### 6. Verificar
 
@@ -147,6 +152,7 @@ Só afirme o que você viu acontecer nesta sessão, depois da última mudança.
 - Rode também o lint e a checagem de tipos que o projeto já tiver. Procure nos scripts, na configuração e no `CLAUDE.md`. Não instale ferramenta nova sem perguntar.
 - Em mudança visual, abra a tela e olhe o resultado. Teste passando não mostra layout quebrado. Se não der para abrir, diga que não conferiu o visual.
 - Rode a suíte inteira do projeto, não só o teste novo. Se for lenta demais para uma tarefa pequena, rode a parte afetada e diga isso.
+- Com servidor, rede, pedidos simultâneos ou tempo envolvidos, rode a suíte 5 vezes: uma passagem só não mostra falha intermitente. Falha que some ao repetir é defeito, não azar.
 - Compare com os exemplos e o pedido, item por item. Teste passando não garante que o pedido foi atendido.
 - Confira por conta própria o que um subagente relatou.
 - Relate falhas que já existiam e o que não deu para verificar.
