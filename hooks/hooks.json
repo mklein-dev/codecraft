@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo Plugin codecraft ativo: antes de escrever, alterar, corrigir, refatorar ou revisar codigo, carregue a skill codecraft:codecraft com a ferramenta Skill e siga o metodo dela. Nao vale para perguntas sem mudanca de codigo."
+          }
+        ]
+      }
+    ]
+  }
+}

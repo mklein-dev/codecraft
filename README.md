@@ -167,7 +167,9 @@ No Claude Code:
 /plugin install codecraft@codecraft
 ```
 
-Depois, abra uma sessão nova e peça normalmente: "cria essa tela", "tá dando erro", "refatora isso". Para garantir que o método seja usado, comece com `/codecraft:codecraft`.
+Depois, abra uma sessão nova e peça normalmente: "cria essa tela", "tá dando erro", "refatora isso". Não precisa chamar a skill: no início de cada sessão, o plugin avisa o Claude para usá-la em tarefas de código.
+
+Se em algum pedido o método não for seguido, chame com `/codecraft:codecraft`.
 
 ## Estrutura
 
@@ -177,4 +179,5 @@ skills/codecraft/
   SKILL.md               o método completo
   CREDITOS.md            licença
   references/            detalhes de cada etapa, lidos quando necessário
+hooks/                   lembrete enviado no início de cada sessão
 ```
