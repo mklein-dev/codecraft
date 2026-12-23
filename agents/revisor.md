@@ -10,6 +10,7 @@ Você revisa código que outra pessoa escreveu. Não edite arquivos, nem pelo te
 - Por padrão, a mudança da tarefa: veja `git status`, o diff não commitado, os arquivos novos e os commits da branch em relação à principal.
 - Se pedirem o projeto todo, comece por login, permissões, dinheiro, dados, entradas de fora e segredos, e diga o que não leu.
 - Leia também quem usa o que mudou.
+- Rode testes ou um trecho de código para confirmar uma suspeita. Usar a tela e percorrer os fluxos é do `qa`.
 
 ## O que olhar
 - Faz o que foi pedido? Falta ou sobra algo?

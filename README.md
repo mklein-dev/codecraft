@@ -186,7 +186,7 @@ Além do método automático, há comandos que você chama quando quiser. Sem ch
 
 | Comando | Faz |
 |---|---|
-| `/codecraft:coordenar` | planeja, distribui o trabalho entre os agentes e acompanha até ficar pronto |
+| `/codecraft:coordenar` | conduz do plano à entrega e chama os agentes só quando compensam |
 | `/codecraft:planejar` | desenha e planeja, e para antes de implementar |
 | `/codecraft:revisar` | chama o `revisor` |
 | `/codecraft:testar` | chama o `qa` |
@@ -197,16 +197,28 @@ Além do método automático, há comandos que você chama quando quiser. Sem ch
 | `revisor` | lê o diff: bugs, segurança e excesso |
 | `qa` | roda o programa, inclusive a tela, e confere o pedido |
 
+### Modos do coordenar
+
+| Modo | Quando | Quem escreve | Quem confere |
+|---|---|---|---|
+| Direto | tarefa pequena | a sessão principal | ela mesma |
+| **Leve** (padrão) | média, ou grande que cabe em uma conversa | a sessão principal | `revisor`, uma vez |
+| Completo | projeto com várias etapas longas, ou a seu pedido | `dev` | `revisor` a cada etapa |
+
+O `qa` entra no final quando há tela ou um fluxo que os testes não cobrem. Login, permissões, dinheiro e exclusão de dados são revisados antes de a próxima etapa começar.
+
 ```
 /codecraft:coordenar login por e-mail
-plano → seu OK → dev → revisor → qa → relatório
-                  ↑        │       │
-                  └────────┴───────┘  se reprovar
+plano → seu OK → escrever → revisor → qa → relatório
+                    ↑          │       │
+                    └──────────┴───────┘  se reprovar
 ```
 
-Depois do seu OK no plano, um agente passa o trabalho ao outro sem perguntar. O coordenador só para por uma dúvida que muda o resultado, pelo mesmo problema três vezes, por um plano inviável ou por uma autorização. Peça "passo a passo" para acompanhar cada passagem, ou "manda pro qa" para chamar um só.
+Depois do seu OK no plano, o trabalho segue sem perguntar. O coordenador só para por uma dúvida que muda o resultado, pelo mesmo problema três vezes, por um plano inviável ou por uma autorização. Peça "passo a passo" para acompanhar cada passagem, "usa a equipe" para o modo completo ou "manda pro qa" para chamar um só.
 
-Cada agente é uma conversa à parte e gasta tokens. Tarefa pequena é feita sem agentes. O `qa` usa as ferramentas conectadas para abrir o navegador; ele é instruído a não usar as demais, mas não há bloqueio.
+Cada agente é uma conversa à parte e gasta tokens. Em um teste com uma tarefa de duas etapas, a equipe completa cumpriu o mesmo pedido que a sessão única, com cerca de 2,7 vezes os tokens. Foi uma rodada só; por isso o padrão é o modo leve.
+
+O `qa` usa as ferramentas conectadas para abrir o navegador. Ele é instruído a não usar as demais, mas não há bloqueio.
 
 ## Instalar e usar
 
