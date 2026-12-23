@@ -19,6 +19,7 @@ Não suponha em silêncio, não esconda confusão, mostre os custos de cada esco
 - Ao usar uma API de que não tem certeza, confira na versão instalada. A memória pode ser de outra versão.
 - Diga as suposições que mudam o resultado, para a pessoa poder corrigir.
 - Se o pedido tem duas leituras plausíveis, mostre as duas.
+- Se o pedido, o código e a documentação se contradizem, aponte a contradição em vez de escolher um em silêncio.
 - Pergunte quando a resposta mudaria o que será construído. Uma pergunta por vez, com sua recomendação. Nos demais casos, decida e diga o que decidiu.
 - Se existe um caminho mais simples do que o pedido, diga. Discorde quando houver motivo.
 
@@ -36,7 +37,7 @@ Depois de entender o problema, fique com a primeira opção que o resolve por co
 
 - Nenhum recurso, opção ou configuração além do pedido.
 - Nenhuma abstração para código usado uma vez só.
-- Nenhum tratamento para cenário impossível.
+- Nenhum tratamento para cenário impossível. Nada de `try` genérico "por garantia": erro engolido é pior que erro visível.
 - Se 200 linhas cabem em 50, reescreva.
 
 **Nunca corte para simplificar:** validação do que vem de fora (usuário, arquivo, rede), tratamento de erro que evita perda de dados, segurança, acessibilidade e o que a pessoa pediu. Ao mover ou juntar código, leve junto as proteções dele.
@@ -61,6 +62,8 @@ Transforme o pedido em algo verificável e trabalhe até verificar.
 - "Adiciona validação" → testes com entradas inválidas, depois fazê-los passar
 - "Corrige o bug" → um teste que reproduz o bug, depois fazê-lo passar
 - "Refatora X" → testes passando antes e depois
+
+Primeiro correto, depois rápido: em problema de lógica ou desempenho, faça antes a versão simples e claramente certa, com teste. Otimize só se for preciso, com os mesmos testes passando.
 
 # Parte 2: Fluxo
 

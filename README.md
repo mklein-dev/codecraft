@@ -34,6 +34,7 @@ Não supor em silêncio nem esconder dúvida.
 - Conferir na versão instalada qualquer API de que não tenha certeza.
 - Dizer as suposições que mudam o resultado.
 - Se o pedido tem duas leituras, mostrar as duas.
+- Apontar contradições entre o pedido, o código e a documentação.
 - Perguntar quando a resposta muda o que será construído: uma pergunta por vez, com uma recomendação.
 - Apontar um caminho mais simples quando existir e discordar quando houver motivo.
 
@@ -47,7 +48,7 @@ O mínimo de código que resolve o problema inteiro. Depois de entender o proble
 4. Usar uma dependência já instalada.
 5. Escrever o mínimo.
 
-Nada de recurso não pedido, abstração usada uma vez só ou tratamento para cenário impossível.
+Nada de recurso não pedido, abstração usada uma vez só, tratamento para cenário impossível ou `try` genérico que esconde erro.
 
 **O que nunca é cortado para simplificar:** validação do que vem de fora (usuário, arquivo, rede), tratamento de erro que evita perda de dados, segurança, acessibilidade e o que você pediu.
 
@@ -67,6 +68,8 @@ Todo pedido vira algo que dá para conferir, e o trabalho só termina depois de 
 | "Adiciona validação" | Testes com entradas inválidas passando |
 | "Corrige o bug" | Um teste que reproduz o bug passando |
 | "Refatora isso" | Testes passando antes e depois |
+
+Primeiro correto, depois rápido: a versão simples e testada vem antes de qualquer otimização.
 
 ## Fluxo de trabalho
 
