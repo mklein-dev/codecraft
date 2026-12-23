@@ -216,7 +216,7 @@ plano → seu OK → escrever → revisor → qa → relatório
 
 Depois do seu OK no plano, o trabalho segue sem perguntar. O coordenador só para por uma dúvida que muda o resultado, pelo mesmo problema três vezes, por um plano inviável ou por uma autorização. Peça "passo a passo" para acompanhar cada passagem, "usa a equipe" para o modo completo ou "manda pro qa" para chamar um só.
 
-Cada agente é uma conversa à parte e gasta tokens. Em um teste com uma tarefa de duas etapas, a equipe completa cumpriu o mesmo pedido que a sessão única, com cerca de 2,7 vezes os tokens. Foi uma rodada só; por isso o padrão é o modo leve.
+Cada agente é uma conversa à parte e gasta tokens. Em um teste com uma tarefa de duas etapas, a sessão única, o modo leve e o completo cumpriram o pedido. A sessão única gastou bem menos, mas deixou testes que falhavam às vezes; o `revisor` do modo leve achou isso e a correção resolveu. Com essa rodada de correção, o modo leve gastou perto do que o completo gastou. Foi uma rodada de cada, então é um indício, não uma medida.
 
 O `qa` usa as ferramentas conectadas para abrir o navegador. Ele é instruído a não usar as demais, mas não há bloqueio.
 
